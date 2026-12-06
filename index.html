@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGL 3D 스킬 이펙트 테스트 툴</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <h1>3D 게임 스킬 이펙트 테스트 툴</h1>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="viewport" aria-label="3차원 스킬 테스트 연습장">
+        <canvas id="scene" aria-label="WebGL 3D 장면"></canvas>
+        <div class="viewport-top"><div class="view-label">TRAINING AREA</div><div class="view-note">발사 버튼 또는 Space를 눌러 스킬을 사용하세요</div></div>
+        <div class="target-hud" id="hud" aria-label="표적 체력">
+          <div class="hp-title"><strong>HP</strong><span id="hpValue">1000 / 1000</span></div>
+          <div class="hp-track"><div class="hp-fill" id="hpBar"></div></div>
+        </div>
+      </section>
+      <aside class="panel">
+        <div>
+          <h2 class="section-title">스킬 설정</h2>
+          <div class="field">
+            <div class="field-head"><label for="color">스킬 색상</label></div>
+            <div class="color-row"><input type="color" id="color" value="#62666c" aria-label="스킬 색상" /><span class="hex" id="hex">#62666C</span></div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="size">스킬 크기</label><span class="value" id="sizeValue">4</span></div>
+            <input id="size" type="range" min="1" max="10" value="4" step="1" />
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="speed">이동 속도</label><span class="value" id="speedValue">4</span></div>
+            <input id="speed" type="range" min="1" max="8" value="4" step="1" />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="primary" id="fire">▶ 공격 (Space)</button>
+          <button type="button" class="secondary" id="reset">↻ 초기화</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="shaders.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
